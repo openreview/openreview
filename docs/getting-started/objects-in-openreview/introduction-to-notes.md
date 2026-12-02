@@ -172,6 +172,90 @@ Two consequences are worth keeping in mind:
 
 Which level to change depends on what you are trying to do. To change who can see a whole submission, review, or comment, change the readers of the Note, usually by running the relevant stage. To hide one field from part of the committee, set the readers of that field. See [How to hide/reveal fields](../../how-to-guides/submissions-comments-reviews-and-decisions/how-to-hide-reveal-fields.md) for the procedure, and [Setting the Readers of a Field](../customizing-forms.md#setting-the-readers-of-a-field) for how to declare field readers when customizing a form.
 
+### Quickstart: Getting the BibTeX citation of a paper
+
+A paper's BibTeX entry is stored in the `_bibtex` field of its submission Note's `content`. There is no separate `.bib` download: the forum page and the API both read this field.
+
+OpenReview writes the entry when the venue makes the submission public, and rewrites it when the venue releases decisions:
+
+* Under review: `@inproceedings` with `booktitle={Submitted to <venue>}` and `note={under review}`.
+* Accepted: `@inproceedings` with the venue as `booktitle`.
+* Rejected: `@misc`.
+
+At double-blind venues, the author list reads `Anonymous` until the venue reveals the authors. Submissions that are not public do not have a `_bibtex` field, and neither do replies such as reviews and comments.
+
+#### From the forum page
+
+Open the paper's forum page, `https://openreview.net/forum?id=<paper id>`. Below the title and authors, the line that shows the date and the venue has a **BibTeX** link. Click it to open the **BibTeX Record** window, then click the record to select all of it and copy it. If the line has no **BibTeX** link, the paper does not have an entry yet.
+
+#### With the Python client
+
+Fetch the paper with `get_all_notes` and read `content['_bibtex']['value']`. The paper ID is the `id` in the forum URL. Reading notes through the API requires a logged-in client; see [Installing and Instantiating the Python client](../using-the-api/installing-and-instantiating-the-python-client.md).
+
+```python
+import openreview
+
+client = openreview.api.OpenReviewClient(
+    baseurl='https://api2.openreview.net',
+    username=<your username>,
+    password=<your password>
+)
+
+notes = client.get_all_notes(id='<paper id>')
+print(notes[0].content['_bibtex']['value'])
+```
+
+The same call takes any other filter, so one method covers a single paper and a whole venue. For example, to write the BibTeX of every accepted paper of a venue to a `.bib` file:
+
+```python
+venue_id = 'ICLR.cc/2025/Conference'
+accepted_submissions = client.get_all_notes(content={'venueid': venue_id})
+
+with open('accepted.bib', 'w') as f:
+    for note in accepted_submissions:
+        if '_bibtex' in note.content:
+            f.write(note.content['_bibtex']['value'] + '\n\n')
+```
+
+See [How to Get all Notes](../../how-to-guides/data-retrieval-and-modification/how-to-get-all-notes-for-submissions-reviews-rebuttals-etc.md) for the other filters, such as `venueid` values for rejected or withdrawn submissions.
+
+#### For papers that match a keyword search
+
+`client.search_notes` uses the same search as the search page on openreview.net and returns Notes with their `_bibtex` field, so a search and an export fit in one loop. Set `source='forum'` to get submissions only, not their replies.
+
+How the search term is matched:
+
+* Several words without quotes match notes that contain **any** of the words.
+* A phrase in double quotes, such as `'"diffusion transformer"'`, matches that exact phrase.
+* There is no operator that requires every word. To get that, search for the words and keep the results that contain all of them.
+
+Each call returns at most 1,000 notes. Page through more with `offset`; the search does not go past the first 10,000 results.
+
+```python
+keywords = ['diffusion', 'transformer']
+
+results = []
+offset = 0
+while True:
+    page = client.search_notes(term=' '.join(keywords), source='forum', limit=1000, offset=offset)
+    results.extend(page)
+    if len(page) < 1000 or offset + 1000 >= 10000:
+        break
+    offset += 1000
+
+def contains_all_keywords(note):
+    text = ' '.join([
+        note.content.get('title', {}).get('value', ''),
+        note.content.get('abstract', {}).get('value', '')
+    ]).lower()
+    return all(keyword in text for keyword in keywords)
+
+with open('search.bib', 'w') as f:
+    for note in filter(contains_all_keywords, results):
+        if '_bibtex' in note.content:
+            f.write(note.content['_bibtex']['value'] + '\n\n')
+```
+
 ### Creating, Editing, and Deleting Notes (Inference)
 
 Operations on Notes are performed via [**Edits**](introduction-to-edits.md)**.** The first Edit posted is for the creation of the note, any revisions of the notes can be made by posting Edits with the relevant fields, and deleting a Note object is done by posting and Edit adding a date to the `ddate` field. See below for examples of each operation.
