@@ -56,6 +56,7 @@
 ## For Authors
 
 * [How do I add/change an author of my submission after the deadline?](how-do-i-add-change-an-author-of-my-submission-after-the-deadline.md)
+* [How are my profile and my submissions connected?](how-are-my-profile-and-my-submissions-connected.md)
 * [Why is my LaTeX code not displaying properly](../../reference/openreview-tex/common-issues-with-latex-code-display.md)?
 * [When will I be able to withdraw my submission?](when-will-i-be-able-to-withdraw-my-submission.md)
 * [I accidentally withdrew a submission, what do I do?](i-accidentally-withdrew-a-submission-what-do-i-do.md)
