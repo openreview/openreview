@@ -1,15 +1,15 @@
 # How to Post a Custom Conflict
 
-If you are using automatic matching, you can generate conflicts automatically with Paper Matching Setup. Sometimes Program Chairs additionally want to create custom conflicts between certain users and certain papers. This can be done by posting an edge to the conflict edge invitation for your venue.&#x20;
+If you are using automatic matching, you can generate conflicts automatically with Paper Matching Setup. Sometimes Program Chairs additionally want to create custom conflicts between certain users and certain papers. This can be done by posting an edge to the conflict edge invitation for your venue.
 
 1. If you have not done so, you will need to [install and instantiate the openreview-py client](../../getting-started/using-the-api/installing-and-instantiating-the-python-client.md).
 2. Determine the conflict invitation you will be using. If you are creating a custom conflict edge for a reviewer, it would be `<your_venue_id>/Reviewers/-/Conflict`. If it is for an Area Chair, it would be `<your_venue_id>/Area_Chairs/-/Conflict`.
 
 ```python
 venue_group = client_v2.get_group(venue_id)
-invitation = venue_group.content['reviewers_conflict_id']['value]
-# For ACs: venue_group.content['area_chairs_conflict_id']['value]
-# For SACs: venue_group.content['senior_area_chairs_conflict_id']['value]
+invitation = venue_group.content['reviewers_conflict_id']['value']
+# For ACs: venue_group.content['area_chairs_conflict_id']['value']
+# For SACs: venue_group.content['senior_area_chairs_conflict_id']['value']
 ```
 
 3. Set a variable '`tail`' to the user you are generating the conflict for. Set a variable '`head`' to the ID of the submission you want to create the conflict for. For example:
@@ -33,13 +33,13 @@ readers = [
 ]
 ```
 
-5. Optionally set a label for your custom conflicts. This can help you query and retrieve them later.&#x20;
+5. Optionally set a label for your custom conflicts. This can help you query and retrieve them later.
 
 ```python
 label = "Custom Conflict"
 ```
 
-6. Finally, create and post an edge with a weight of `-1` between the user and the paper. This will make the conflict a hard constraint.&#x20;
+6. Finally, create and post an edge with a weight of `-1` between the user and the paper. This will make the conflict a hard constraint.
 
 ```python
 client_v2.post_edge(openreview.api.Edge(

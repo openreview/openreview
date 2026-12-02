@@ -86,11 +86,11 @@ response = client.request_expertise(
 
 ## Requesting Scores for a subset of submissions
 
-Use the `request_paper_subset_expertise` function of the client to compute affinity scores for a subset of submissions and a venue group:
+Use the `request_paper_subset_expertise` function of the client to compute affinity scores for a subset of submissions and a venue group. `submissions` is a list of submission notes, for example a filtered result of `client.get_all_notes(invitation=f'{venue_id}/-/Submission')`:
 
 <pre class="language-python"><code class="lang-python"><strong>response = client.request_paper_subset_expertise(
 </strong>    name='AC_Subset_Scores',
-    submissions=[list of submissions],
+    submissions=submissions,
     group_id='Conference/Year/Area_Chairs',
     expertise_selection_id='Conference/Year/Area_Chairs/-/Expertise_Selection',
     model='specter2+scincl',
@@ -339,7 +339,7 @@ for score_line in scores:
             "venue_id/Senior_Area_Chairs",
             profile_id
         ],
-        writers = ["venue_id"]
+        writers = ["venue_id"],
         signatures = ["venue_id"]
     ))
 ```

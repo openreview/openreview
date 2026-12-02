@@ -32,7 +32,7 @@ PCs and Reviewers that are also authors of test submissions will be conflicted l
 ```python
 #create the submission note
 venue_id = test_venue_id
-author_ids_or_emails = [ "~Author_One1",'email@mail.com']
+author_ids = [ "~Author_One1"]
 your_id = "~PC_ID1"
 i = 1
 test_pdf_path = './data/paper.pdf'
@@ -54,8 +54,8 @@ note = openreview.api.Note(
 note = openreview_client.post_note_edit(
     invitation=f"{venue_id}/-/Submission",
     signatures=[your_id],
-    readers=[venue_id] + author_ids_or_emails,
-    writers = [venue_id] + author_ids_or_emails,
+    readers=[venue_id] + author_ids,
+    writers = [venue_id] + author_ids,
     note=note
 )
 ```
@@ -66,7 +66,7 @@ PCs may want to programmatically desk-reject submissions that are missing PDF fi
 
 ```python
 venue_id = "<VENUE_ID>"
-​
+
 submissions = client.get_all_notes(invitation=f'{venue_id}/-/Submission')
 #gets the desk rejection name of the invitation
 desk_rejection_name = client.get_group(venue_id).content['desk_rejection_name']['value']
@@ -86,53 +86,6 @@ for submission in submissions:
                     )
                 )
         print(submission.number, "is desk rejected")
-```
-
-### Quickstart: Posting a Support Request Form With Python
-
-While a support request form can most easily be [submitted through the UI](https://openreview.net/group?id=OpenReview.net/Support), some venues that have multiple deadlines a year and need to submit multiple venue requests with the same settings may find it easier to do this programmatically through the API. While most notes are posted with the API2 client, this note must be posted with the [API 1 client](../../getting-started/using-the-api/installing-and-instantiating-the-python-client.md).
-
-```python
-#change the settings below
-program_chair_emails = ['pc_email1@mail.com','pc_email2@mail.com']
-content = {
-        "title": "My test venue",
-        "Official Venue Name": "My test venue", 
-        "Abbreviated Venue Name": "MTV", 
-        "Official Website URL": "mtv.com", 
-        "program_chair_emails": program_chair_emails, 
-        "contact_email": "pc@venue.org", 
-        "Area Chairs (Metareviewers)": "Yes, our venue has Area Chairs",
-        "Paper Matching": [
-            "Reviewer Bid Scores", 
-            "OpenReview Affinity"
-        ],
-        "Venue Start Date": "2022/05/01",
-        "Author and Reviewer Anonymity": "Double-blind",
-        "reviewer_identity": [
-            "Assigned Area Chair"
-        ],
-        "submission_readers": "All program committee (all reviewers, all area chairs, all senior area chairs if applicable)",
-        "venue_organizer_agreement":['OpenReview natively supports a wide variety of reviewing workflow configurations. However, if we want significant reviewing process customizations or experiments, we will detail these requests to the OpenReview staff at least three months in advance.',
-  'We will ask authors and reviewers to create an OpenReview Profile well in advance of the paper submission deadlines.',
-  'When assembling our group of reviewers and meta-reviewers, we will only include email addresses or OpenReview Profile IDs of people we know to have authored publications relevant to our venue.  (We will not solicit new reviewers using an open web form, because unfortunately some malicious actors sometimes try to create "fake ids" aiming to be assigned to review their own paper submissions.)',
-  "We acknowledge that, if our venue's reviewing workflow is non-standard, or if our venue is expecting more than a few hundred submissions for any one deadline, we should designate our own Workflow Chair, who will read the OpenReview documentation and manage our workflow configurations throughout the reviewing process.",
-  'We acknowledge that OpenReview staff work Monday-Friday during standard business hours US Eastern time, and we cannot expect support responses outside those times.  For this reason, we recommend setting submission and reviewing deadlines Monday through Thursday.',
-  'We will treat the OpenReview staff with kindness and consideration.'
-  'We acknowledge that authors and reviewers will be required to share their preferred email.'
-  'We acknowledge that certain metadata for accepted papers, specifically the paper title, abstract and author list, will be publicly released on OpenReview.']
-    }
-    
-support_request = openreview.Note(
-    invitation = 'OpenReview.net/Support/-/Request_Form', 
-    readers = ["OpenReview.net/Support"] + program_chair_emails,
-    writers = ["OpenReview.net/Support"] + program_chair_emails,
-    content = content,
-    signatures = [
-        <your_profile_id>
-    ]
-)
-client_v1.post_note(support_request)
 ```
 
 ## 2. Editing Notes
@@ -167,13 +120,13 @@ Notice the `invitation` that gets passed, `<venue_id>/-/Submission`. You can onl
 ```python
 'authorids': {
     'readers': [ 'TC/2024/Conference', 'TC/2024/Conference/Submission1/Authors' ],
-    'value': [ '~SomeFirstName_User1', 'author@mail.com', 'andrew1@amazon.com' ]
+    'value': [ '~SomeFirstName_User1', '~SomeFirstName_User2' ]
 },
 ```
 
 The `value` is the value of the field, while the `readers` are who can see the field (see below).
 
-So to update the `authorids` field, you would update `new_content['authorids']['value']`&#x20;
+So to update the `authorids` field, you would update `new_content['authorids']['value']`
 
 {% hint style="info" %}
 Please see the corresponding invitation to know what the value should look like, for example, if it accepts a list, a string, or another type of value.
@@ -258,42 +211,37 @@ For more examples, see: how to [hide/reveal fields](../submissions-comments-revi
 Deleting notes should be used with caution as most changes can be done by editing a note, and once deleted, changes can be difficult to recover. Typically, we recommend deleting notes only in the case of testing a venue workflow on the dev site. To delete a note, you would post a note edit that includes a value (in millisecond time) for the `ddate` field, which has a value of `None` by default. An example is below:
 
 ```python
+import datetime
 
-venue_id = '<VENUE ID>'
+venue_id = '<VENUE_ID>'
 note_to_delete = client_v2.get_note('<NOTE_ID>')
-time_now = openreview.tools.datetime_millis(dt.datetime.now()))
-)
+time_now = openreview.tools.datetime_millis(datetime.datetime.now())
 
 client_v2.post_note_edit(
-    invitation=f'{VENUE ID}/-/Edit',
-    signatures=note_to_delete.signatures,
+    invitation=f'{venue_id}/-/Edit',
+    signatures=[venue_id],
     note=openreview.api.Note(
         id=note_to_delete.id,
-        content=note_to_delete.content,
-        ddate = time_now
-        )
+        ddate=time_now
+    )
+)
 ```
 
 ### Quickstart: Remove a field from a submission
 
-Removing fields from submissions should be done sparingly. Oftentimes, changing the readers of the field its sufficient (see above), but in the case that you want to remove a field entirely, you can use the approach below"
+Removing fields from submissions should be done sparingly. Oftentimes, changing the readers of the field its sufficient (see above), but in the case that you want to remove a field entirely, you can use the approach below. Setting a field's value to `{ 'delete': True }` removes that field and leaves the rest of the submission unchanged.
 
 ```python
 venue_id = "<YOUR_VENUE_ID>"
 forum_id_to_change = '123dsavdf'
 field_to_delete = 'keywords'
 submission = client_v2.get_note(forum_id_to_change)
-time_now = openreview.tools.datetime_millis(dt.datetime.now()))
-)
 
-edit_content = submission.content
-edit_content[field_to_delete][['value']['ddate'] = time_now
-
-client_v2.post_note_edit(invitation=f'{venue_id}/-/PC_Revision',
-    signatures=[f'{venue_id}/Program_Chairs'],
+client_v2.post_note_edit(invitation=f'{venue_id}/-/Edit',
+    signatures=[venue_id],
     note=openreview.api.Note(
         id = submission.id,
-        content = edit_content
+        content = { field_to_delete: { 'value': { 'delete': True } } }
     ))
 ```
 
@@ -303,7 +251,7 @@ client_v2.post_note_edit(invitation=f'{venue_id}/-/PC_Revision',
 
 ```python
 submission_number = '<SUBMISSION_NUMBER>'
-venue_id = '<VENUE ID>'
+venue_id = '<VENUE_ID>'
 
 anon_groups = client_v2.get_groups(prefix=f'{venue_id}/Submission{submission_number}/Reviewer_', signatory='~Reviewer_One1')
 anon_group_id = anon_groups[0].id
@@ -319,6 +267,7 @@ review_edit = client_v2.post_note_edit(
             'confidence': { 'value': 5},
         }
     )
+)
 ```
 
 2. Editing an existing review note, you must specify the note ID.
@@ -354,6 +303,8 @@ edited_review = client_v2.post_note_edit(
 3. Deleting a review note:
 
 ```python
+import datetime
+
 # Assuming the first one is the one we want to delete
 note_to_delete = review_notes[0]
 
@@ -364,6 +315,6 @@ deleted_note = reviewer_client.post_note_edit(
     note=openreview.api.Note(
         id=note_to_delete.id,
         content=note_to_delete.content,
-        ddate = openreview.tools.datetime_millis(dt.datetime.now()))
+        ddate = openreview.tools.datetime_millis(datetime.datetime.now()))
 )
 ```

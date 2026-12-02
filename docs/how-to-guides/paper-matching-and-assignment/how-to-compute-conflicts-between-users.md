@@ -13,7 +13,7 @@ Read for more information about [conflict policies](how-to-do-automatic-assignme
 1. Get the note that you are interested in computing conflicts for.
 
 ```python
-note = client.get_note(<submission_id>)
+note = client.get_note('<submission_id>')
 ```
 
 ```python
@@ -24,7 +24,7 @@ reviewer_group_id = "robot-learning.org/CoRL/2022/Conference/Submission99/Review
 
 author_profiles = openreview.tools.get_profiles(
     client, 
-    submission.content['authorids']['value'],
+    submission.authorids,
     with_publications=True
 )
 reviewers = openreview.tools.get_profiles(
@@ -60,7 +60,7 @@ venue_id = '<add your venueID>'
 all_submissions = client.get_all_notes(invitation=f'{venue_id}/-/Submission')
 author_ids = set()
 for submission in all_submissions:
-    author_ids.update(submission.authorids['value'])
+    author_ids.update(submission.authorids)
 
 reviewer_ids = client.get_group(f'{venue_id}/Reviewers').members
 
@@ -89,7 +89,7 @@ for reviewer in reviewers:
 ```python
 reviewers = openreview.tools.get_profiles(
     client,
-    ids_or_emails=['reviewer1@gmail.com', '~Reviewer_Name1'],
+    ids_or_emails=['~Reviewer_Name1', '~Reviewer_Name2'],
     with_publications=True,
     with_relations=True
 )
@@ -101,7 +101,7 @@ reviewers = openreview.tools.get_profiles(
 for submission in submissions:
     author_profiles = openreview.tools.get_profiles(
         client, 
-        submission.content['authorids']['value'],
+        submission.authorids,
         with_publications=True
     )
     for reviewer in reviewers:
@@ -120,7 +120,7 @@ Getting the author profiles for each submission can be inefficient if the venue 
 ```
 all_authorids = []
 for submission in submissions:
-    authorids = submission.content['authorids']['value']
+    authorids = submission.authorids
     all_authorids = all_authorids + authorids
     
 author_profile_by_id = openreview.tools.get_profiles(client, list(set(all_authorids)), with_publications=True, with_relations=True, as_dict=True)
