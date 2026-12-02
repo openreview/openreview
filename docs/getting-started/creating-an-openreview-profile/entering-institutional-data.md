@@ -18,16 +18,28 @@ When you type in custom information that data will appear in the dropdown. Click
 
 A start date is required for all affiliations. If your affiliation is current, leave the end date blank, otherwise include the end date for past affiliations.
 
+### Editing an active profile
+
+You can update your profile at any time after it has been activated. Adding, changing, or removing a Career & Education History entry takes effect as soon as you click 'Save Profile Changes'. It does not send your profile back to moderation, does not make it inactive, and does not need anyone's approval. The same is true for other edits, such as adding an email address or a personal link.
+
+To delete a single entry, such as a past position:
+
+1. Go to your profile page at [https://openreview.net/profile](https://openreview.net/profile) and click 'Edit Profile'.
+2. In 'Career & Education History', click the minus sign at the end of the entry you want to remove.
+3. Click 'Save Profile Changes' at the bottom of the page.
+
+The minus sign only appears when there is more than one entry, because your profile must always keep at least one position. To replace your only entry, add the new one first, then remove the old one.
+
 Below are some examples of complete Education and Career History sections:
 
 ### Example - complete profile with institutional information
 
 As an example of complete institutional information, this sample user has one past affiliation as a PhD student and one current affiliation. Note that the institution domain, name, and country are all required for the changes to be saved.
 
-<figure><img src="../../.gitbook/assets/Screenshot 2024-10-18 at 1.55.14 PM.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="https://622636955-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FVorH499wd7ipUjYX5etp%2Fuploads%2F3Q3L1MFmDpIzrlw9fCQy%2FScreenshot%202024-10-18%20at%201.55.14%E2%80%AFPM.png?alt=media&#x26;token=bf579519-e625-4f4d-b84e-bebaba23c058" alt=""><figcaption></figcaption></figure>
 
 ### Example - complete profile with freeform data
 
 This sample profile includes one past affiliation with a small company not listed in the drop-down menu, and is currently an independent researcher. Here the domain and position information are typed in for the small company.
 
-<figure><img src="../../.gitbook/assets/Independent Researcher Example.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="https://622636955-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FVorH499wd7ipUjYX5etp%2Fuploads%2FsSB4HBfK04LhvawcJllx%2FIndependent%20Researcher%20Example.png?alt=media&#x26;token=62c40e55-fbdc-468f-90f8-78d22337c5fb" alt=""><figcaption></figcaption></figure>
