@@ -20,8 +20,8 @@ Use these pages to create, activate, and maintain your OpenReview profile.
 #### Publications and external author pages
 
 * [Importing papers from DBLP](importing-papers-from-dblp.md): Import publications using your persistent DBLP URL.
+* [Importing papers from arXiv](importing-papers-from-arxiv.md): Import an arXiv paper by its ID and claim your authorship.
 * [Importing publication data from ORCID to your profile](importing-publication-data-from-orcid-to-your-profile.md): Import externally sourced ORCID records.
-* [Manually adding a publication to your profile](manually-adding-a-publication-to-your-profile.md): Upload missing publications directly.
 * [Finding and adding a Semantic Scholar URL to your profile](finding-and-adding-a-semantic-scholar-url-to-your-profile.md): Find your author URL and add it to profile links.
 * [Finding and adding your ACL Anthology URL to your profile](finding-and-adding-your-acl-anthology-url-to-your-profile.md): Add your ACL Anthology author page URL.
 
