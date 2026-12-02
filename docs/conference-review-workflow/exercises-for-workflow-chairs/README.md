@@ -5,6 +5,7 @@ These exercises are designed to guide workflow chairs through specific tasks tha
 Basic Exercises
 
 * [Understanding Notes](exercise-understanding-notes.md)
+* [The Submission Invitation](exercise-the-submission-invitation.md)
 
 Advanced Exercises
 

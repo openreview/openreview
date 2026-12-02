@@ -1,5 +1,9 @@
 # Default Submission Form
 
+Authors submit to your venue through its **Submission invitation**, `<venue_id>/-/Submission`, which is created when the venue is deployed. The JSON below is the default content of that invitation's form: each key is a field authors fill in. To learn how the invitation works and how to change it, see [Exercise: The Submission Invitation](../../conference-review-workflow/exercises-for-workflow-chairs/exercise-the-submission-invitation.md).
+
+## Default form fields
+
 ```json
 {
   "title": {

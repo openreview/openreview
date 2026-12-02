@@ -14,6 +14,7 @@
   * [Exercise: Understanding Notes](conference-review-workflow/exercises-for-workflow-chairs/exercise-understanding-notes.md)
   * [Exercise: Getting profile information](conference-review-workflow/exercises-for-workflow-chairs/exercise-getting-profile-information.md)
   * [Exercise: Checking Registration Completion](conference-review-workflow/exercises-for-workflow-chairs/exercise-checking-registration-completion.md)
+  * [Exercise: The Submission Invitation](conference-review-workflow/exercises-for-workflow-chairs/exercise-the-submission-invitation.md)
 
 ## Reports
 
