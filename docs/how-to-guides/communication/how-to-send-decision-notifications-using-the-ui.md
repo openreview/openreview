@@ -19,7 +19,7 @@ To send decision notifications:
 
 1. Post the decisions, either in the **Decision** step or by uploading a CSV file in the **Create Decision Upload** step.
 2. Go to your venue's [Workflow Timeline](../../getting-started/hosting-a-venue-on-openreview/navigating-your-venue-pages.md#workflow-timeline) and expand the notification step for a decision option, for example **Create Author Accept Decision Notification**.
-3. Click **Edit** next to **Fields To Include** and select which decision fields (`decision`, `comment`) to include in the email. Click **Submit**. **You must select at least one field.** If no field is selected when the step runs, no emails are sent and an "Author \<Option> Decision Notification Failed" comment is posted to your [venue request form](../../getting-started/hosting-a-venue-on-openreview/navigating-your-venue-pages.md#venue-request-form).
+3. Click **Edit** next to **Fields To Include** and select which decision fields (`decision`, `comment`) to include in the email. Click **Submit**. **You must select at least one field.** If no field is selected when the step runs, no emails are sent and the step shows "\<Option> decision emails were not sent: no decision fields were selected." as its status in the Workflow Timeline.
 4.  (Optional) Click **Edit** next to **Templates** to customize the **Email Subject** and **Email Content**. The accept and reject steps have different default messages. **Do not remove the tokens in curly braces.** They are filled in for each submission:
 
     * `{submission_number}` and `{submission_title}`: the submission's number and title.
