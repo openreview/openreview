@@ -88,6 +88,54 @@ for submission in submissions:
         print(submission.number, "is desk rejected")
 ```
 
+### Quickstart: Posting a Conference Review Workflow request with Python
+
+The Conference Review Workflow request is most easily submitted through the [Host a Venue page](https://openreview.net/group?id=OpenReview.net/Support). Venues that submit several requests with the same settings, for example one per deadline, may find it easier to post them with the API 2 client. The request is checked the same way as the form: every term of the venue organizer agreement must be accepted, the submission deadline must be in the future, and the submission start date must come before it. `program_chair_emails` takes OpenReview profile IDs.
+
+```python
+import datetime
+import openreview
+
+client = openreview.api.OpenReviewClient(
+    baseurl='https://api2.openreview.net',
+    username='<your_username>',
+    password='<your_password>'
+)
+
+request_invitation_id = 'OpenReview.net/Support/Venue_Request/-/Conference_Review_Workflow'
+request_invitation = client.get_invitation(request_invitation_id)
+agreement_items = request_invitation.edit['note']['content']['venue_organizer_agreement']['value']['param']['items']
+venue_organizer_agreement = [item['value'] for item in agreement_items]
+
+def utc_millis(year, month, day, hour=23, minute=59):
+    return openreview.tools.datetime_millis(
+        datetime.datetime(year, month, day, hour, minute, tzinfo=datetime.timezone.utc)
+    )
+
+client.post_note_edit(
+    invitation=request_invitation_id,
+    signatures=[client.profile.id],
+    note=openreview.api.Note(
+        content={
+            'official_venue_name': { 'value': 'Example Workshop on Peer Review 2027' },
+            'abbreviated_venue_name': { 'value': 'EWPR 2027' },
+            'venue_website_url': { 'value': 'https://example.org/ewpr2027' },
+            'location': { 'value': 'Online' },
+            'venue_start_date': { 'value': utc_millis(2027, 9, 1, 0, 0) },
+            'program_chair_emails': { 'value': ['~Program_Chair1'] },
+            'contact_email': { 'value': 'pcs@example.org' },
+            'submission_start_date': { 'value': utc_millis(2027, 3, 1, 0, 0) },
+            'submission_deadline': { 'value': utc_millis(2027, 5, 14) },
+            'expected_submissions': { 'value': 100 },
+            'area_chairs_support': { 'value': True },
+            'venue_organizer_agreement': { 'value': venue_organizer_agreement }
+        }
+    )
+)
+```
+
+To try this on the dev site first, use `baseurl='https://api2.dev.openreview.net'`; see [How to test your venue workflow](how-to-test-your-venue-workflow.md).
+
 ## 2. Editing Notes
 
 Editing notes in API2 is done the same way as creating notes except you need to additionally pass the ID of the note you are modifying. Then you can update any of its fields. The below example posts a Submission edit:
