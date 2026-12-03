@@ -204,6 +204,7 @@
     * [Invitation](reference/api-v1/entities/invitation.md)
 * [API V2](reference/api-v2/README.md)
   * [OpenAPI definition](reference/api-v2/openapi-definition.md)
+  * [Best practices for API scripts](reference/api-v2/best-practices-for-api-scripts.md)
   * [Entities](reference/api-v2/entities/README.md)
     * [Edge](reference/api-v2/entities/edge/README.md)
       * [Fields](reference/api-v2/entities/edge/fields.md)

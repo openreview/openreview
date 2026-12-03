@@ -29,3 +29,7 @@ client_v1 = openreview.Client(
 {% hint style="info" %}
 If your profile has multi-factor authentication enabled, the client asks for a verification code in your terminal or notebook when it logs in. For scripts that run unattended, where nobody can enter the code, see [Using multi-factor authentication in unattended scripts](using-multi-factor-authentication-in-unattended-scripts.md).
 {% endhint %}
+
+{% hint style="info" %}
+Log in even if your script only reads public data: the API does not serve notes to requests without a token. For this and other practices that keep scripts running smoothly, such as using the `get_all_` functions to fetch lists, see [Best practices for API scripts](../../reference/api-v2/best-practices-for-api-scripts.md).
+{% endhint %}
