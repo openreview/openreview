@@ -1,12 +1,12 @@
 # How to Update Custom Max Papers for Reviewers or ACs
 
-Reviewers have the option to submit a form requesting a custom number of papers to review. The range of this custom number is defined by the organizers of the venue. Reviewers can set this value during the recruitment period by submitting a form that creates a Note with the Invitation `<your_venue_id>/Reviewers/-/Recruitment`. When paper matching setup is run, this note is converted to an Edge with the Invitation `<your_venue_id>/Reviewers/-/Custom_Max_Papers`.
+Reviewers have the option to submit a form requesting a custom number of papers to review. The range of this custom number is defined by the organizers of the venue. Reviewers can set this value during the recruitment period by submitting a form that creates a Note with the Invitation `<your_venue_id>/Reviewers/-/Recruitment`. Each time the committee's Conflict or Affinity Score step in the Workflow Timeline computes conflicts or scores, these notes are converted to Edges with the Invitation `<your_venue_id>/Reviewers/-/Custom_Max_Papers`.
 
 {% hint style="info" %}
 Refer to the invitation for edge configuration. You can view the invitation by going to: `https://openreview.net/invitation/edit?id=venue_id/role_name/-/Custom_Max_Papers`
 {% endhint %}
 
-**To create a reviewers' Custom Max Papers after having run Paper Matching Setup, you can do the following:**
+**To create a reviewer's Custom Max Papers, you can do the following:**
 
 1. If you have not done so, you will need to [install and instantiate the openreview-py client](../../getting-started/using-the-api/installing-and-instantiating-the-python-client.md).
 2. Create an Edge object with proper params as in the example below:
@@ -41,7 +41,7 @@ profile = openreview.tools.get_profile(client, 'reviewer@example.edu')
 profile.id
 ```
 
-**To change a reviewers' Custom Max Papers after having run Paper Matching Setup, you can do the following:**
+**To change a reviewer's Custom Max Papers after it has been created, you can do the following:**
 
 1. If you have not done so, you will need to [install and instantiate the openreview-py client](../../getting-started/using-the-api/installing-and-instantiating-the-python-client.md).
 2. Retrieve the custom max papers edge for the reviewer or area chair. This edge will have the invitation `<your_venue_id>/Reviewers/-/Custom_Max_Papers` or `<your_venue_id>/Area_Chairs/-/Custom_Max_Papers` and the user's profile ID as its tail, so you can retrieve it like so:

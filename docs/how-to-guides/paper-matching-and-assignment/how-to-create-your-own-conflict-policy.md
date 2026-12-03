@@ -1,8 +1,10 @@
 # How to create your own Conflict Policy
 
-The Paper Matching Setup allows for program organizers to select from three Conflict options: Default, NeurIPS, and No. However, program organizers can create their own conflict policy using the python client if they want something other than these three options. The policy can be as complex or as simple as you want.&#x20;
+The Conflict step of each committee in the Workflow Timeline lets program organizers select one of three [conflict policies](how-to-do-automatic-assignments/how-to-setup-paper-matching-by-calculating-affinity-scores-and-conflicts.md#conflict-detection-policy): Default, NeurIPS and Comprehensive. However, program organizers can create their own conflict policy using the python client if they want something other than these options. The policy can be as complex or as simple as you want.
 
-To create the policy you'll need to get the profile information you need via [get\_profile\_inf](https://github.com/openreview/openreview-py/blob/e59459b7292790e4551161f8f2eb9eeb61d4bfea/openreview/tools.py#L1445)[o](https://github.com/openreview/openreview-py/blob/e59459b7292790e4551161f8f2eb9eeb61d4bfea/openreview/tools.py#L1445) or utilize parts of the function to make your own. You'll want to include the information that you consider should be in conflict with another profile. When running the Paper Matching Setup, set Conflicts to No, and then compute the conflicts using the python client.
+To create the policy you'll need to get the profile information you need via [get\_profile\_info](https://github.com/openreview/openreview-py/blob/master/openreview/tools.py) or utilize parts of the function to make your own. You'll want to include the information that you consider should be in conflict with another profile.
+
+To use your own policy instead of a built-in one, expand the committee's Conflict step in the Workflow Timeline, for example **Reviewers Conflict**, open **Policy** and select **I will upload my own conflicts**. The step then leaves conflicts to you, and you compute them with the python client and post them as edges.
 
 For example, suppose PCs only want to use the domains in the profile when computing conflicts:
 
