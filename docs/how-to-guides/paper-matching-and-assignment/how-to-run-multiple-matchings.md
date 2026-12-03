@@ -70,11 +70,11 @@ openreview.tools.post_bulk_edges(client=client_v2, edges=conflict_edges)
 2. Follow the same steps to get all Assignment edges and map users to their edges. You will use this to set their quota.
    1. Not all users will have Assignment edges.
 3. [Get all members of the group](../../getting-started/objects-in-openreview/groups.md#retrieving-groups) you are assigning.
-4. For each member, check if they have an existing edge.&#x20;
+4. For each member, check if they have an existing edge.
    1. If yes, update the quota and post the edge.
    2. If not, build a new edge and collect them in a list to post them in bulk later.
    3. The edge `weight` is their paper quota. It should be:
-      1. The user’s `current quota - the number of their assignments`.&#x20;
+      1. The user’s `current quota - the number of their assignments`.
       2. If the user has no existing quota, you should use your venue's `default quota - the number of their assignments`.
       3. If you want to exclude specific reviewers from getting assigned, set their quota to 0.
 5. [Post new edges in bulk](how-to-upload-edges-in-bulk.md).
@@ -82,7 +82,7 @@ openreview.tools.post_bulk_edges(client=client_v2, edges=conflict_edges)
 Example:
 
 {% hint style="warning" %}
-Refer to the Custom Max Papers invitation for edge configuration, e.g. for `readers`. You can view the invitation by going to: `https://openreview.net/invitation/edit?id=venue_id/role_name/-/Custom_Max_Papers`&#x20;
+Refer to the Custom Max Papers invitation for edge configuration, e.g. for `readers`. You can view the invitation by going to: `https://openreview.net/invitation/edit?id=venue_id/role_name/-/Custom_Max_Papers`
 
 Replace `${2/tail}` in the `readers` with the actual value of `tail`. In this example it is `mem`.
 {% endhint %}
@@ -132,7 +132,7 @@ openreview.tools.post_bulk_edges(client=client_v2, edges=new_quota_edges)
 
 ### Post Custom User Demand edges for all papers
 
-Custom User Demand edges are very similar to Custom Max Paper edges except that the `head` is the paper ID and `tail` is the group ID of the users you are assigning (e.g. `venue_id/Reviewers`).&#x20;
+Custom User Demand edges are very similar to Custom Max Paper edges except that the `head` is the paper ID and `tail` is the group ID of the users you are assigning (e.g. `venue_id/Reviewers`).
 
 1. [Get all active papers](../data-retrieval-and-modification/how-to-get-all-notes-for-submissions-reviews-rebuttals-etc.md#quickstart-getting-all-submissions)
 2. For each paper, build the Custom User Demand edges. The `weight` is the number of users to assign to that paper.
@@ -145,7 +145,7 @@ Custom User Demand edges are very similar to Custom Max Paper edges except that 
 Example:
 
 {% hint style="warning" %}
-Refer to the Custom User Demands invitation for edge configuration, e.g. for `readers`. You can view the invitation by going to: `https://openreview.net/invitation/edit?id=venue_id/role_name/-/Custom_User_Demands`&#x20;
+Refer to the Custom User Demands invitation for edge configuration, e.g. for `readers`. You can view the invitation by going to: `https://openreview.net/invitation/edit?id=venue_id/role_name/-/Custom_User_Demands`
 
 Replace `${2/tail}` in the `readers` with the actual value of `tail`. In this example it is `venue_id/role_name`.
 {% endhint %}
@@ -173,7 +173,7 @@ Now you can run the matcher for a new Assignment Configuration. This will create
 
 In the Assignment Configuration:
 
-* Set a new `title`&#x20;
+* Set a new `title`
 * The `User Demand` value doesn't matter since you already posted edges for each paper setting their User Demand. You can set it to your venue's default quota.
 * Similarly, the `Max Papers` and `Min Papers` values don't matter since you should have already modified everyone's Custom Max Paper edges. You can set your venue's default quota. If any users are added to the group later, they will use the default.
 
@@ -181,11 +181,11 @@ In the Assignment Configuration:
 
 The UI currently doesn't support deploying multiple matchings, so you will need to use python.
 
-1. Retrieve the `Venue` object for your venue. Use an **API 1** client.
+1. Retrieve the `Venue` object for your venue. Use an **API 2** client.
 2. Call `venue.set_assignments()` and pass:
    1. **`assignment_title`**: Title of new Assignment Configuration created in the previous step.
    2. **`committee_id`**: ID of the Group getting assigned.
-   3. **`overwrite`**: Boolean that determines if the current assignments should be overwritten.&#x20;
+   3. **`overwrite`**: Boolean that determines if the current assignments should be overwritten.
       1. If False, it will only post the new assignments.
       2. If True, it will delete all current assignments and replace them with the new assignments.
 
@@ -195,8 +195,7 @@ Only use `overwrite = True` if you want to completely redo assignments.
 
 ```python
 venue_id = 'venue/year/conference'
-venue_group = client_v2.get_group(venue_id) # API 2 client
-venue = openreview.get_conference(client_v1, venue_group.content['request_form_id']['value']) # API 1 client
+venue = openreview.helpers.get_venue(client2, venue_id)
 
 venue.set_assignments(
     assignment_title = 'new_assignment_configuration_title',
