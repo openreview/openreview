@@ -14,6 +14,7 @@
 * [I don't want my profile visible to the public, how do I change this?](i-dont-want-my-profile-visible-to-the-public-how-do-i-change-this.md)
 * [I had an account previously, but lost access to my email, what do I do?](i-had-an-account-previously-but-lost-access-to-my-email-what-do-i-do.md)
 * [Why can't I update my DBLP link?](why-cant-i-update-my-dblp-link.md)
+* [What do the icons next to names and submissions mean?](what-do-the-icons-next-to-names-and-submissions-mean.md)
 
 ## For Program Chairs
 

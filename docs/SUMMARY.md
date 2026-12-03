@@ -60,6 +60,7 @@
   * [How can I allow LLM generated submissions?](getting-started/frequently-asked-questions/how-can-i-allow-llm-generated-submissions.md)
   * [How do I find a venue and contact the venue organizers?](getting-started/frequently-asked-questions/how-do-i-find-a-venue-and-contact-the-venue-organizers.md)
   * [How are my profile and my submissions connected?](getting-started/frequently-asked-questions/how-are-my-profile-and-my-submissions-connected.md)
+  * [What do the icons next to names and submissions mean?](getting-started/frequently-asked-questions/what-do-the-icons-next-to-names-and-submissions-mean.md)
 * [Objects in OpenReview](getting-started/objects-in-openreview/README.md)
   * [Introduction to Groups](getting-started/objects-in-openreview/groups.md)
   * [Introduction to Profiles](getting-started/objects-in-openreview/introduction-to-profiles.md)
