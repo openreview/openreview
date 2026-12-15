@@ -6,35 +6,28 @@ To create the policy you'll need to get the profile information you need via [ge
 
 To use your own policy instead of a built-in one, expand the committee's Conflict step in the Workflow Timeline, for example **Reviewers Conflict**, open **Policy** and select **I will upload my own conflicts**. The step then leaves conflicts to you, and you compute them with the python client and post them as edges.
 
-For example, suppose PCs only want to use the domains in the profile when computing conflicts:
+For example, suppose PCs only want to use the institution domains in the profile when computing conflicts. The emails in a profile are not available to venues, so a policy cannot use them:
 
 {% code overflow="wrap" %}
 ```python
 def own_policy(profile, n_years=None):
     domains = set()
-    emails = set()
-    relations = set()
-    publications = set()
 
-    ## Emails section
-    for email in profile.content['emails']:
-        # split email
-        if '@' in email:
-            domain = email.split('@')[1]
-            domains.add(domain)
-        else:
-            print('Profile with invalid email:', profile.id, email)
-            
     ## Institution section
     for history in profile.content.get('history', []):
-        domains.add(domain)
+        domain = history.get('institution', {}).get('domain')
+        if domain:
+            domains.add(domain)
+
+    ## Members without a profile are identified by their email address
+    if '@' in profile.id:
+        domains.add(profile.id.split('@')[1])
 
     return {
         'id': profile.id,
         'domains': domains,
-        'emails': emails,
-        'relations': relations,
-        'publications': publications
+        'relations': set(),
+        'publications': set()
     }
 ```
 {% endcode %}

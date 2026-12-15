@@ -1,6 +1,6 @@
 # How to get email addresses
 
-Emails in profiles are obfuscated for everyone including program chairs. However, to perform necessary actions, program chairs sometimes need to retrieve a user's email address to contact them.
+The emails in a profile are only returned to the profile owner and OpenReview staff. Everyone else, including program chairs and venue accounts, gets the profile without them. However, to perform necessary actions, program chairs sometimes need to retrieve a user's email address to contact them.
 
 To get the preferred email address from a profile, a program chair should first impersonate the venue:
 
@@ -14,7 +14,7 @@ client_v2.impersonate(venue_id)
 
 ### Get Preferred Emails
 
-Emails can be retrieved for users by including `with_preferred_emails` in the call to `get_profiles`. &#x20;
+Emails can be retrieved for users by including `with_preferred_emails` in the call to `get_profiles`.
 
 For more information on the params accepted for get\_profiles(), please see the [documentation](https://openreview-py.readthedocs.io/en/latest/api.html#openreview.tools.get_profiles).
 
@@ -25,11 +25,11 @@ profile_ids_or_emails = [] # For example, '~Firstame_Lastname1' or an email 'fir
 profiles = openreview.tools.get_profiles(client_v2, profile_ids_or_emails, with_preferred_emails=preferred_emails_invitation_id)
 </code></pre>
 
-For each profile you can then use `profile.get_preferred_email()`  to get the preferred email for the profile.
+For each profile you can then use `profile.get_preferred_email()` to get the preferred email for the profile. It returns `None` if the venue does not have a preferred email for that user, or if you leave out `with_preferred_emails`.
 
 #### Example: How to get Author emails
 
-In this example, the accepted submissions are being retrieved to get the `authorids`. The `authorids` are passed in `get_profiles()`  and the `preferred_name` ,`preferred_email` , submission number, and submission title are stored in `author_info`.
+In this example, the accepted submissions are being retrieved to get the `authorids`. The `authorids` are passed in `get_profiles()` and the `preferred_name` ,`preferred_email` , submission number, and submission title are stored in `author_info`.
 
 ```python
 venue_id = '' # For example, 'aclweb.org/ACL/ARR/2025/February'

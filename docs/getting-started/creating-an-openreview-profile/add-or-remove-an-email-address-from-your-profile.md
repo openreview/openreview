@@ -17,6 +17,6 @@ We recommend adding at least one permanent (non-institutional) email to your pro
 
 #### Removing email addresses from your profile
 
-OpenReview uses email addresses associated with current or former affiliations for profile deduplication, conflict detection, and paper coreference. For this reason, OpenReview prefers to keep all current and former institutional email addresses on each user's profile. OpenReview will only send messages to the address marked as “Preferred”. OpenReview does not show your email addresses to the public.
+OpenReview uses the email addresses associated with your current and former affiliations to avoid duplicate profiles, to connect you to your papers and reviewing assignments, and to [verify the institutions](entering-institutional-data.md#verified-institutions) in your Career & Education History. For this reason, OpenReview prefers to keep all current and former institutional email addresses on each user's profile. OpenReview will only send messages to the address marked as “Preferred”. Your email addresses are hidden from other users: only you and OpenReview staff can see the emails on your profile. Organizers of a venue you participate in can get your preferred email so that they can contact you.
 
 If there is an email address you want removed from your profile, please fill out the [Feedback Form](https://openreview.net/contact). Please note that if you have changed institutions, we ask you to add and confirm your new institutional email before requesting that we remove an old or expired email.

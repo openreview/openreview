@@ -30,6 +30,21 @@ To delete a single entry, such as a past position:
 
 The minus sign only appears when there is more than one entry, because your profile must always keep at least one position. To replace your only entry, add the new one first, then remove the old one.
 
+### Verified institutions
+
+A shield with a check mark next to an institution on your profile page means that you have confirmed an institutional email at that institution. It can appear next to both current and past positions. Only users who are logged in can see it. Venue organizers can use it to check affiliations, because they cannot see the emails on your profile.
+
+<figure><img src="https://622636955-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FVorH499wd7ipUjYX5etp%2Fuploads%2FgAj207KOdvzq7BUmpFSk%2Fimage.png?alt=media&#x26;token=9c587755-1b73-4565-bf2f-17bcb416ec41" alt="The Career &#x26; Education History section of a profile. Example University (example.edu) is followed by a location pin and a shield with a check mark. Example Research Lab (research.example) is followed by a location pin only."><figcaption><p>A verified institution, followed by one that is not verified, as logged-in users see them.</p></figcaption></figure>
+
+To get the mark, [add and confirm an email](add-or-remove-an-email-address-from-your-profile.md) from the institution. The email's domain must:
+
+* be on OpenReview's list of institution domains. An address at a domain that is not on the list, such as some alumni addresses, does not count.
+* match the domain in your Career & Education History entry, be a subdomain of it, or belong to the same institution.
+
+For example, an email at `cs.example.edu` can verify an entry for `example.edu`. An email at `example.edu` does not verify an entry for `cs.example.edu`, unless both domains are listed for the same institution.
+
+An entry without the mark is still valid. It only means that no confirmed institutional email on your profile matches it. If the email is removed from your profile, the mark disappears.
+
 Below are some examples of complete Education and Career History sections:
 
 ### Example - complete profile with institutional information

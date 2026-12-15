@@ -23,25 +23,26 @@ Venues can turn these icons off with the [`showAuthorProfileStatus`](../../refer
 
 ## When adding authors to a submission
 
-When you search for an author in a submission form, each result shows the person's profile ID, a status icon, and, when available, their email address:
+When you search for an author in a submission form, each result shows the person's profile ID, a status icon, and, when available, their current or most recent position:
 
 * **Green circle with a check mark** (_Profile is active_): the person has an active profile.
 * **Red circle with an X** (_Profile is not active_): the person has a profile but has not activated it. Ask them to activate their profile.
 
-<figure><img src="https://622636955-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FVorH499wd7ipUjYX5etp%2Fuploads%2F6cMDATUFOl9pIbGlndu5%2Fimage.png?alt=media&#x26;token=7423b245-d19f-4076-b0af-5bf2bfa092c7" alt="Author search results in a submission form. ~Sam_Rivera1 has a green check mark and the masked email ****@example.edu; ~Morgan_Rivera1 has a red X."><figcaption><p>Author search results in a submission form.</p></figcaption></figure>
+<figure><img src="https://622636955-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FVorH499wd7ipUjYX5etp%2Fuploads%2FhUMsmihgAgNRBISDz1Gs%2Fimage.png?alt=media&#x26;token=7a6fd4ae-6080-42d6-ac01-55629c96a6e0" alt="Author search results in a submission form. ~Morgan_Rivera1 has a red X. ~Sam_Rivera1 has a green check mark and the position PhD Student at Example University (example.edu). No email addresses are shown."><figcaption><p>Author search results in a submission form.</p></figcaption></figure>
 
-The email address is masked, for example `****@example.edu`. OpenReview hides the part of the address before the `@` from other users. A masked email is normal and has nothing to do with the red X.
+Search results do not show email addresses. If several people have the same name, use the position and institution to tell them apart, or ask your co-author for their [profile ID](../creating-an-openreview-profile/finding-your-profile-id.md).
 
 ## Next to items on a profile page
 
 * **Circle with an "i"** (_Edited by_ followed by a group name): this name, email address, link, career entry, relation, or expertise entry was added or edited by someone other than the profile owner. The tooltip names who made the change.
 * **Location pin**, next to an institution: hover over it to see the institution's city, state or province, and country.
-* **Shield**, next to a relation (_Vouched relation_): the relation has been vouched for.
+* **Shield with a check mark**, next to an institution (_Verified with a confirmed institutional email_): the person has confirmed an email address at that institution. Only logged-in users see it. See [Verified institutions](../creating-an-openreview-profile/entering-institutional-data.md#verified-institutions).
+* **Shield with a check mark**, next to a relation (_Vouched relation_): the relation has been vouched for.
 * **Eye**, next to a publication's venue (_Privately revealed to you_): the publication is not public, and you can see it because you are one of its readers, for example as an author.
 
 <figure><img src="https://622636955-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FVorH499wd7ipUjYX5etp%2Fuploads%2FELSaLx9Xv1FvpyWyPMgl%2Fimage.png?alt=media&#x26;token=c9fadc4f-f8a7-495a-b7f4-492e12dc564e" alt="The Names section of a profile. The name Alexandra Author is followed by a gray circle with an"><figcaption><p>A name added by someone other than the profile owner.</p></figcaption></figure>
 
-<figure><img src="https://622636955-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FVorH499wd7ipUjYX5etp%2Fuploads%2Fyei88qpcIzoqqw91Tk6V%2Fimage.png?alt=media&#x26;token=699d1a74-4106-4b86-a874-d42db4f6583f" alt="The Career &#x26; Education History section of a profile. Example University (example.edu) is followed by a location pin."><figcaption><p>An institution with location details.</p></figcaption></figure>
+<figure><img src="https://622636955-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FVorH499wd7ipUjYX5etp%2Fuploads%2FgAj207KOdvzq7BUmpFSk%2Fimage.png?alt=media&#x26;token=9c587755-1b73-4565-bf2f-17bcb416ec41" alt="The Career &#x26; Education History section of a profile. Example University (example.edu) is followed by a location pin and a shield with a check mark. Example Research Lab (research.example) is followed by a location pin only."><figcaption><p>Two institutions with location details. The first one is verified.</p></figcaption></figure>
 
 ## On activity items
 

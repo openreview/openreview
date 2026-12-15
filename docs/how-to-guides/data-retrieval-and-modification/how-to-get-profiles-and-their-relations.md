@@ -1,7 +1,7 @@
 # How to Get Profiles and Their Relations
 
 {% hint style="info" %}
-Emails are obfuscated in the profile data. For example, \*\*\*\*@example.edu
+Profiles do not include email addresses, unless the profile is your own. To get the preferred emails of the users in your venue, see [How to get email addresses](../communication/how-to-get-email-addresses.md).
 {% endhint %}
 
 ### Querying profiles
@@ -52,12 +52,12 @@ Getting stored relations:
 >>> profile = client.get_profile('~Jane_Doe1')
 >>> profile.content['relations']
 [{'name': 'Alex Kim',
-  'email': ...,
+  'username': '~Alex_Kim1',
   'relation': ...,
   'start': 2016,
   'end': None},
  {'name': 'John Smith',
-  'email': ...,
+  'username': '~John_Smith1',
   'relation': ...,
   'start': 2016,
   'end': None}]

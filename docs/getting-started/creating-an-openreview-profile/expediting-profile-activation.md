@@ -13,7 +13,7 @@ Please note that all three steps must be completed for the institutional email t
 1. Open the activation link sent to your email (subject: OpenReview signup confirmation). If your link is expired resend it following the directions [here](resending-an-activation-link.md).
 2. Add an email associated with your institution (university, lab, or company) to your profile. Make sure to press Confirm to save the email to your account.
 
-<figure><img src="../../.gitbook/assets/Screenshot 2024-08-23 at 11.26.50 AM.png" alt="" width="563"><figcaption></figcaption></figure>
+<figure><img src="https://622636955-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FVorH499wd7ipUjYX5etp%2Fuploads%2FPeUUtO1lCbfRGoWeeV2O%2FScreenshot%202024-08-23%20at%2011.26.50%E2%80%AFAM.png?alt=media&#x26;token=9dbc6cd5-58b1-482c-bd5f-0f86f5d6812c" alt="" width="563"><figcaption></figcaption></figure>
 
 3. DO NOT close your current window/tab. The verification number sent to your inbox needs to be input in the same window/tab.
 4. Confirm that email by pasting the verification code and clicking on Verify.
@@ -26,7 +26,7 @@ After creating an account, you can set your preferred email to your personal ema
 
 ### I have an institutional email in my profile, why is my profile still pending?
 
-Please check that your email has (confirmed) next to it in your profile page. If your email is confirmed, it is likely that your institution has not yet been added to our list. We routinely add new domains to the institution list.
+Open the page where you edit your profile and check that your email has (Confirmed) next to it in the 'Emails' section. Emails are not listed on the profile page itself. If your email is confirmed, it is likely that your institution has not yet been added to our list. We routinely add new domains to the institution list.
 
 ### I don’t have an institutional email, what else can I do to speed up the process?
 

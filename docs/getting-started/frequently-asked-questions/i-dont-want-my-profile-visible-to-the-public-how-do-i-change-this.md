@@ -6,8 +6,6 @@ If you don't want your profile to be publicly visible, you can uncheck the Profi
 2. Click on "Personal Info"
 3. Under "Profile Visibility", uncheck the box to hide your profile from the public
 
-
-
 If your profile is public, unauthenticated individuals can see your:
 
 * Name
@@ -19,5 +17,5 @@ If your profile is public, unauthenticated individuals can see your:
 You can see this by copying your profile link and opening it in an incognito browser.
 
 {% hint style="warning" %}
-Please note that OpenReview only displays obfuscated emails (\*\*\*\*@umass.edu) and never releases full email addresses to the public.
+Your email addresses are never shown on your profile page, whether or not your profile is public. Only you and OpenReview staff can see the emails on your profile. Organizers of a venue you participate in can get your preferred email so that they can contact you.
 {% endhint %}

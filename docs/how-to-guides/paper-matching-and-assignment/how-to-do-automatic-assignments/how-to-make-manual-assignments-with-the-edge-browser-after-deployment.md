@@ -11,7 +11,7 @@ If you have not deployed any assignments yet, see [how to do manual assignments]
 
 Any changes made after deployment are immediately visible to the assigned Reviewers or Area Chairs, and it is not necessary to deploy again.
 
-The reviewer can then respond to the invitation. If you want to invite a reviewer from outside the reviewer pool, you can do so by searching for their email address or profileID in the search bar of the second column and clicking 'Invite Assignment'. If they are in conflict with that paper, a banner will alert you with an error. Otherwise, they will receive an email notifying them of their invitation with the option to accept or reject the assignment. Their status will change according to their response to your invitation ('Declined', 'Pending Sign Up', 'Accepted', or 'Conflict Detected').
+The reviewer can then respond to the invitation. If you want to invite a reviewer from outside the reviewer pool, enter their email address or profile ID in the field at the bottom of the second column and click 'Invite Assignment'. If they are in conflict with that paper, a banner will alert you with an error. Otherwise, they will receive an email notifying them of their invitation with the option to accept or reject the assignment. Their status will change according to their response to your invitation ('Declined', 'Pending Sign Up', 'Accepted', or 'Conflict Detected').
 
 ![](https://622636955-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FVorH499wd7ipUjYX5etp%2Fuploads%2FV7jleqFBD0l1HsGpiN4k%2Fimage.png?alt=media\&token=1db25d5d-31f7-4d28-a8d8-d159d613e4ae)
 
